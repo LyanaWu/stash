@@ -23,10 +23,10 @@ export function SkillChart({ skills }: Props) {
       </p>
       <div className="h-64">
         <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={data} layout="vertical" margin={{ left: 80, right: 20, top: 5, bottom: 5 }}>
+          <BarChart data={data} layout="vertical" margin={{ left: 60, right: 12, top: 5, bottom: 5 }}>
             <CartesianGrid strokeDasharray="3 3" horizontal={false} />
             <XAxis type="number" allowDecimals={false} />
-            <YAxis type="category" dataKey="name" width={75} tick={{ fontSize: 13 }} />
+            <YAxis type="category" dataKey="name" width={55} tick={{ fontSize: 12 }} />
             <Bar dataKey="count" radius={[0, 4, 4, 0]} maxBarSize={28}>
               {data.map((_, i) => (
                 <Cell key={i} fill={`hsl(var(--primary) / ${0.5 + (i === 0 ? 0.4 : 0.4 * (1 - i / data.length))})`} />
