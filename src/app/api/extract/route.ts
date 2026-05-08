@@ -2,6 +2,11 @@ import { NextRequest, NextResponse } from 'next/server';
 import Anthropic from '@anthropic-ai/sdk';
 import { EXTRACT_SYSTEM_PROMPT } from '@/lib/prompts';
 
+function extractJSON(text: string): string {
+  const match = text.match(/```(?:json)?\s*([\s\S]*?)```/);
+  return match ? match[1].trim() : text.trim();
+}
+
 const anthropic = new Anthropic({
   apiKey: process.env.ANTHROPIC_API_KEY,
   baseURL: process.env.ANTHROPIC_BASE_URL || 'https://api.anthropic.com',
@@ -24,8 +29,8 @@ export async function POST(req: NextRequest) {
       messages: [{ role: 'user', content: conversationText }],
     });
 
-    const text = response.content[0].type === 'text' ? response.content[0].text : '';
-    const parsed = JSON.parse(text);
+    const raw = response.content[0].type === 'text' ? response.content[0].text : '';
+    const parsed = JSON.parse(extractJSON(raw));
     return NextResponse.json(parsed);
   } catch (error) {
     console.error('Extract API error:', error);
