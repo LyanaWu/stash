@@ -4,7 +4,10 @@ import { buildGeneratePrompt } from '@/lib/prompts';
 import type { Experience } from '@/lib/types';
 import { DIMENSION_LABELS } from '@/lib/types';
 
-const anthropic = new Anthropic();
+const anthropic = new Anthropic({
+  apiKey: process.env.ANTHROPIC_API_KEY,
+  baseURL: process.env.ANTHROPIC_BASE_URL || 'https://api.anthropic.com',
+});
 
 function experienceToText(exp: Experience): string {
   const parts: string[] = [`Title: ${exp.title}`, `Type: ${exp.type}`];
